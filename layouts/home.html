@@ -2,8 +2,17 @@
 {{- $p := .Params }}
 {{- $c := site.Params.company }}
 <section class="hero">
-  {{- with site.Params.heroImage }}
-  <img class="hero-img" src="{{ . | relURL }}" alt="" fetchpriority="high">
+  {{- with and site.Params.heroImage (resources.Get site.Params.heroImage) }}
+  {{- /* WebP in several widths; Hugo re-encodes the image, so the source metadata is dropped. */ -}}
+  {{- $img := . }}
+  {{- $set := slice }}
+  {{- range slice 800 1200 1600 }}{{ if lt . $img.Width }}
+    {{- $r := $img.Process (printf "resize %dx webp q78" .) }}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+  {{- end }}{{ end }}
+  {{- $full := $img.Process "webp q78" }}
+  {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $full.Width) }}
+  <img class="hero-img" src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="100vw" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="" fetchpriority="high">
   {{- else }}
   {{ partial "hero-placeholder.html" . }}
   {{- end }}

@@ -19,7 +19,7 @@ hugo --gc --minify                      # ostrý build do public/ pro hosting
 | Šablony | `layouts/` (`home.html`, `page.html`, `contact.html`, `_partials/`) |
 | Styl | `assets/css/main.css` |
 | Pozadí s vrstevnicemi | `static/img/contours.svg` (vygeneruje ho `python3 scripts/contours.py`) |
-| Úvodní obrázek | `params.heroImage` v `hugo.toml`. Prázdný znamená zástupnou kresbu. |
+| Úvodní obrázek | `assets/img/hero-total-station.jpg`, cesta v `params.heroImage` v `hugo.toml`. Hugo z něj dělá WebP v několika šířkách. Prázdná cesta znamená zástupnou kresbu. |
 | Novinky | `content/aktuality/`, zatím vypnuté (`draft: true`). Postup zapnutí je v tom souboru. |
 
 ## Prostředí

@@ -20,8 +20,8 @@ disableKinds = ["taxonomy", "term"]
   # demo = true přepíná noindex, lištu „ukázka“ a formulář bez odesílání (config/demo/).
   demo = false
   description = "Geodetická společnost se sídlem v Prostějově. Inženýrská a katastrální geodézie, Digitální technická mapa a majetkoprávní služby."
-  # Úvodní obrázek: dokud chybí, kreslí se zástupný (obloha a kopce). Cesta je vůči static/, např. "img/hero.webp".
-  heroImage = ""
+  # Hero image, path relative to assets/. Empty falls back to the drawn placeholder (sky and hills).
+  heroImage = "img/hero-total-station.jpg"
 
   [params.company]
     name = "1. Geo, spol. s r.o."
