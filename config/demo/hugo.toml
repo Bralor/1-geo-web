@@ -1,0 +1,4 @@
+# Demo na GitHub Pages: hugo --environment demo
+# Zakáže indexování, ukáže lištu „ukázka“ a formulář jen předvede, neodešle.
+[params]
+  demo = true

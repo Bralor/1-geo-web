@@ -1,0 +1,21 @@
+{{- $c := site.Params.company }}
+<aside class="aside">
+  <div class="card cta-card">
+    <h2>Máte zájem o naše služby?</h2>
+    <p>Pošlete nám nezávaznou poptávku, nebo zavolejte.</p>
+    <a class="btn btn-light" href="{{ "kontakty/#poptavka" | relURL }}">{{ partial "icon.html" "send" }}<span>Poptat služby</span></a>
+    <p class="contact-line">{{ partial "icon.html" "phone" }}<a href="tel:+420{{ replace $c.phone " " "" }}">{{ $c.phone }}</a></p>
+    <p class="contact-line">{{ partial "icon.html" "mail" }}<a href="mailto:{{ $c.email }}">{{ $c.email }}</a></p>
+  </div>
+  {{- if eq .Section "sluzby" }}
+  <nav class="card aside-nav" aria-label="Další služby">
+    <h2>Služby</h2>
+    <ul>
+      {{- $current := . }}
+      {{- range (site.GetPage "/sluzby").Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ partial "icon.html" .Params.icon }}<span>{{ or .LinkTitle .Title }}</span></a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+</aside>

@@ -1,0 +1,98 @@
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $c := site.Params.company }}
+<section class="hero">
+  {{- with site.Params.heroImage }}
+  <img class="hero-img" src="{{ . | relURL }}" alt="" fetchpriority="high">
+  {{- else }}
+  {{ partial "hero-placeholder.html" . }}
+  {{- end }}
+  <div class="wrap hero-inner">
+    <h1 class="hero-title"><span class="hero-l1">{{ $p.hero.title1 }}</span> <span class="hero-l2">{{ $p.hero.title2 }}</span></h1>
+    <svg class="hero-swoosh" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C160 4 420 2 596 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+    <p class="hero-sub">{{ $p.hero.subtitle }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-cta" href="{{ "kontakty/#poptavka" | relURL }}">{{ partial "icon.html" "send" }}<span>Poptat služby</span></a>
+      <a class="btn btn-ghost" href="#sluzby">Naše služby</a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#o-nas" aria-label="Posunout na obsah">{{ partial "icon.html" "down" }}</a>
+</section>
+
+<div class="paper">
+  <section id="o-nas" class="section about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">{{ $p.about.heading }}</p>
+        <h2 class="section-title">{{ $p.about.lead }}</h2>
+      </div>
+      <div class="about-text">
+        {{- range $p.about.text }}<p>{{ . }}</p>{{ end }}
+        <p class="motto">{{ $p.about.motto }}</p>
+        <a class="link-arrow" href="{{ (site.GetPage "/o-firme").RelPermalink }}">Více o nás {{ partial "icon.html" "arrow" }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sluzby" class="section services">
+    <div class="wrap">
+      <p class="eyebrow">Co děláme</p>
+      <h2 class="section-title">Naše služby</h2>
+      <div class="cards">
+        {{- range (site.GetPage "/sluzby").Pages.ByWeight }}
+        <a class="card service-card" href="{{ .RelPermalink }}">
+          <span class="card-icon">{{ partial "icon.html" .Params.icon }}</span>
+          <h3>{{ or .LinkTitle .Title }}</h3>
+          <p>{{ .Summary | plainify }}</p>
+          <span class="link-arrow">Více o službě {{ partial "icon.html" "arrow" }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section why">
+    <div class="wrap">
+      <h2 class="section-title section-title-light">{{ $p.why.heading }}</h2>
+      <ul class="why-grid">
+        {{- range $p.why.items }}
+        <li class="why-item">
+          <span class="why-icon">{{ partial "icon.html" .icon }}</span>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section works">
+    <div class="wrap">
+      <p class="eyebrow">{{ $p.works.lead }}</p>
+      <h2 class="section-title">{{ $p.works.heading }}</h2>
+      <div class="works-placeholder">
+        <span class="card-icon">{{ partial "icon.html" "camera" }}</span>
+        <p>Fotografie z našich zakázek připravujeme.</p>
+        <a class="link-arrow" href="{{ (site.GetPage "/reference").RelPermalink }}">Reference {{ partial "icon.html" "arrow" }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-teaser">
+    <div class="wrap contact-grid">
+      <div class="card contact-card">
+        <h2 class="section-title">Kontakt</h2>
+        <p class="contact-firm">{{ $c.name }}<br>{{ $c.street }}<br>{{ $c.city }}</p>
+        <p class="contact-line">{{ partial "icon.html" "phone" }}<a href="tel:+420{{ replace $c.phone " " "" }}">{{ $c.phone }}</a></p>
+        <p class="contact-line">{{ partial "icon.html" "mail" }}<a href="mailto:{{ $c.email }}">{{ $c.email }}</a></p>
+        <p class="contact-line">{{ partial "icon.html" "pin" }}<a href="{{ $c.mapUrl }}" rel="noopener" target="_blank">Zobrazit na mapě</a></p>
+      </div>
+      <div class="card cta-card">
+        <h2 class="section-title section-title-light">Máte zájem o naše služby?</h2>
+        <p>Pošlete nám nezávaznou poptávku. Rádi s vámi probereme vaše požadavky.</p>
+        <a class="btn btn-light" href="{{ "kontakty/#poptavka" | relURL }}">{{ partial "icon.html" "send" }}<span>Poptat služby</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}

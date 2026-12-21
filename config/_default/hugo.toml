@@ -1,0 +1,107 @@
+baseURL = "https://www.geodeziemorava.cz/"
+locale = "cs"
+defaultContentLanguage = "cs"
+title = "1. GEO"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["html"]
+  section = ["html"]
+  page = ["html"]
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[sitemap]
+  changeFreq = "monthly"
+
+[params]
+  # demo = true přepíná noindex, lištu „ukázka“ a formulář bez odesílání (config/demo/).
+  demo = false
+  description = "Geodetická společnost se sídlem v Prostějově. Inženýrská a katastrální geodézie, Digitální technická mapa a majetkoprávní služby."
+  # Úvodní obrázek: dokud chybí, kreslí se zástupný (obloha a kopce). Cesta je vůči static/, např. "img/hero.webp".
+  heroImage = ""
+
+  [params.company]
+    name = "1. Geo, spol. s r.o."
+    street = "Hradební 81/6"
+    city = "796 01 Prostějov"
+    ico = "01573161"
+    dic = "CZ01573161"
+    registry = "Zapsána u Krajského soudu v Brně, oddíl C, vložka 78662"
+    account = "2108741213/2700"
+    databox = "mn8tgr2"
+    phone = "582 343 515"
+    email = "info@1-geo.cz"
+    # Vyhledání adresy na Mapy.com. Odkaz místo vloženého okna: bez cookies třetí strany.
+    mapUrl = "https://mapy.com/cs/?q=Hradebn%C3%AD%2081%2F6%2C%20Prost%C4%9Bjov"
+
+  [params.person]
+    name = "Ing. Martin Holinka"
+    role = "Jednatel společnosti"
+    phone = "602 515 846"
+    email = "martin.holinka@1-geo.cz"
+
+[menus]
+  [[menus.main]]
+    identifier = "sluzby"
+    name = "Služby"
+    pageRef = "/sluzby"
+    weight = 10
+  [[menus.main]]
+    parent = "sluzby"
+    name = "Inženýrská geodézie"
+    pageRef = "/sluzby/inzenyrska-geodezie"
+    weight = 1
+    [menus.main.params]
+      icon = "tripod"
+  [[menus.main]]
+    parent = "sluzby"
+    name = "Katastrální geodézie"
+    pageRef = "/sluzby/katastralni-geodezie"
+    weight = 2
+    [menus.main.params]
+      icon = "pin"
+  [[menus.main]]
+    parent = "sluzby"
+    name = "DTM – Digitální technická mapa"
+    pageRef = "/sluzby/digitalni-technicka-mapa"
+    weight = 3
+    [menus.main.params]
+      icon = "map"
+  [[menus.main]]
+    parent = "sluzby"
+    name = "Majetkoprávní a konzultační služby"
+    pageRef = "/sluzby/majetkopravni-a-konzultacni-sluzby"
+    weight = 4
+    [menus.main.params]
+      icon = "doc"
+  [[menus.main]]
+    identifier = "o-firme"
+    name = "O firmě"
+    pageRef = "/o-firme"
+    weight = 20
+  [[menus.main]]
+    identifier = "aktuality"
+    name = "Aktuality"
+    weight = 30
+  [[menus.main]]
+    parent = "aktuality"
+    name = "Kariéra v 1. GEO"
+    pageRef = "/kariera"
+    weight = 1
+    [menus.main.params]
+      icon = "briefcase"
+  [[menus.main]]
+    parent = "aktuality"
+    name = "Reference"
+    pageRef = "/reference"
+    weight = 2
+    [menus.main.params]
+      icon = "trophy"
+  [[menus.main]]
+    identifier = "kontakty"
+    name = "Kontakty"
+    pageRef = "/kontakty"
+    weight = 40

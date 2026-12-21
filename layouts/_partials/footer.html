@@ -1,0 +1,36 @@
+{{- $c := site.Params.company }}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo logo-light" href="{{ site.Home.RelPermalink }}" aria-label="1. GEO, úvodní stránka">{{ partial "logo.html" . }}</a>
+      <p class="footer-motto">Vaše jistota v každém měření.</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Kontakt</h2>
+      <p>{{ $c.name }}<br>{{ $c.street }}<br>{{ $c.city }}</p>
+      <p><a href="tel:+420{{ replace $c.phone " " "" }}">{{ $c.phone }}</a><br><a href="mailto:{{ $c.email }}">{{ $c.email }}</a></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Služby</h2>
+      <ul class="footer-links">
+        {{- range (site.GetPage "/sluzby").Pages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ or .LinkTitle .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Firma</h2>
+      <ul class="footer-links">
+        <li><a href="{{ (site.GetPage "/o-firme").RelPermalink }}">O firmě</a></li>
+        <li><a href="{{ (site.GetPage "/kariera").RelPermalink }}">Kariéra</a></li>
+        <li><a href="{{ (site.GetPage "/reference").RelPermalink }}">Reference</a></li>
+        <li><a href="{{ (site.GetPage "/kontakty").RelPermalink }}">Kontakty</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <div class="wrap">
+      <p>{{ $c.name }} · {{ $c.street }}, {{ $c.city }} · IČ: {{ $c.ico }} · DIČ: {{ $c.dic }} · {{ $c.registry }} · Č. ú.: {{ $c.account }} · Datová schránka: {{ $c.databox }}</p>
+    </div>
+  </div>
+</footer>

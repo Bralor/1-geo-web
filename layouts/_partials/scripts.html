@@ -1,0 +1,33 @@
+{{- /* Jediný JS na webu: mobilní menu, kontrola formuláře v prohlížeči, v demu náhrada odeslání. */ -}}
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const toggle = header?.querySelector('.nav-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  });
+
+  const form = document.getElementById('poptavka-form');
+  if (!form) return;
+  form.elements.t.value = String(Date.now());
+  const status = form.querySelector('.form-status');
+  const say = (text, ok) => { status.hidden = false; status.textContent = text; status.dataset.ok = ok ? '1' : '0'; };
+  form.addEventListener('submit', (e) => {
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      form.querySelector(':invalid')?.focus();
+      say('Zkontrolujte prosím zvýrazněná pole.', false);
+      return;
+    }
+    if (form.hasAttribute('data-demo')) {
+      e.preventDefault();
+      say('Děkujeme, poptávka by se teď odeslala. V ukázce se ale nic neodesílá.', true);
+      form.reset();
+      form.elements.t.value = String(Date.now());
+    }
+  });
+})();
+</script>

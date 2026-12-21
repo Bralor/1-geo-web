@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Stránka nenalezena</h1>
+    <p class="lead">Tahle stránka neexistuje, nebo se přesunula.</p>
+  </div>
+</div>
+<div class="paper">
+  <div class="wrap">
+    <div class="card prose">
+      <p>Pokračujte na <a href="{{ site.Home.RelPermalink }}">úvodní stránku</a>, na <a href="{{ (site.GetPage "/sluzby").RelPermalink }}">naše služby</a>, nebo nám <a href="{{ (site.GetPage "/kontakty").RelPermalink }}">napište</a>.</p>
+    </div>
+  </div>
+</div>
+{{ end }}

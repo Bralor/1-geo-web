@@ -1,0 +1,10 @@
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <a href="{{ site.Home.RelPermalink }}">Úvod</a>
+      {{- with .Parent }}{{ if not .IsHome }} <span aria-hidden="true">/</span> <a href="{{ .RelPermalink }}">{{ or .LinkTitle .Title }}</a>{{ end }}{{ end }}
+    </nav>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</div>

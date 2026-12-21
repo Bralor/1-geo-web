@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="paper">
+  <div class="wrap page-grid">
+    <article class="card prose">
+      {{ .Content }}
+    </article>
+    {{ partial "aside-cta.html" . }}
+  </div>
+</div>
+{{ end }}

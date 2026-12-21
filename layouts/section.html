@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="paper">
+  <div class="wrap">
+    {{- with .Content }}<div class="card prose">{{ . }}</div>{{ end }}
+    <div class="cards">
+      {{- range .Pages.ByWeight }}
+      <a class="card service-card" href="{{ .RelPermalink }}">
+        {{- with .Params.icon }}<span class="card-icon">{{ partial "icon.html" . }}</span>{{ end }}
+        <h2 class="card-title">{{ or .LinkTitle .Title }}</h2>
+        <p>{{ .Summary | plainify }}</p>
+        <span class="link-arrow">Více {{ partial "icon.html" "arrow" }}</span>
+      </a>
+      {{- else }}
+      <p>Připravujeme.</p>
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{ end }}

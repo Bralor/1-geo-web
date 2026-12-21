@@ -1,0 +1,45 @@
+{{- /*
+  Poptávkový formulář. Na hostingu ho zpracuje static/poptavka.php (zatím chybí, přijde s hostingem).
+  Ochrana proti spamu bez cookies a bez cizích služeb:
+  - pole "web" je past pro roboty (skryté, člověk ho nevyplní),
+  - "t" nese čas vykreslení stránky, server odmítne odeslání rychlejší než pár sekund.
+  V demu (params.demo) se nic neodesílá, skript jen ukáže potvrzení.
+*/ -}}
+<form class="form" id="poptavka-form" method="post" action="{{ "poptavka.php" | relURL }}"{{ if site.Params.demo }} data-demo{{ end }} novalidate>
+  <div class="form-grid">
+    <div class="field">
+      <label for="f-jmeno">Jméno a příjmení <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-jmeno" name="jmeno" type="text" autocomplete="name" required maxlength="120">
+    </div>
+    <div class="field">
+      <label for="f-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" pattern="[0-9 +\(\)\-]{9,}">
+    </div>
+    <div class="field field-wide">
+      <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160">
+    </div>
+    <div class="field">
+      <label for="f-uzemi">Katastrální území nebo obec <span class="opt">(nepovinné)</span></label>
+      <input id="f-uzemi" name="uzemi" type="text" maxlength="120">
+    </div>
+    <div class="field">
+      <label for="f-parcela">Číslo parcely <span class="opt">(nepovinné)</span></label>
+      <input id="f-parcela" name="parcela" type="text" maxlength="60">
+    </div>
+    <div class="field field-wide">
+      <label for="f-zprava">Co pro vás můžeme udělat? <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="f-zprava" name="zprava" rows="6" required maxlength="5000"></textarea>
+    </div>
+    <div class="field field-trap" aria-hidden="true">
+      <label for="f-web">Nevyplňujte</label>
+      <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="t" value="">
+  </div>
+  <p class="form-note">Pole označená <span class="req">*</span> jsou povinná. Údaje použijeme jen k vyřízení vaší poptávky.</p>
+  <div class="form-actions">
+    <button class="btn btn-cta" type="submit">{{ partial "icon.html" "send" }}<span>Odeslat poptávku</span></button>
+  </div>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+</form>

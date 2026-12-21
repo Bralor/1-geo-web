@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $c := site.Params.company }}
+{{- $p := site.Params.person }}
+{{ partial "page-head.html" . }}
+<div class="paper">
+  <div class="wrap contact-page">
+    <div class="contact-cols">
+      <div class="card">
+        <h2>{{ $c.name }}</h2>
+        <p>{{ $c.street }}<br>{{ $c.city }}</p>
+        <p class="contact-line">{{ partial "icon.html" "phone" }}<a href="tel:+420{{ replace $c.phone " " "" }}">{{ $c.phone }}</a></p>
+        <p class="contact-line">{{ partial "icon.html" "mail" }}<a href="mailto:{{ $c.email }}">{{ $c.email }}</a></p>
+        <p class="contact-line">{{ partial "icon.html" "pin" }}<a href="{{ $c.mapUrl }}" rel="noopener" target="_blank">Zobrazit na mapě</a></p>
+      </div>
+      <div class="card">
+        <h2>Kontaktní osoba</h2>
+        <p><strong>{{ $p.name }}</strong><br>{{ $p.role }}</p>
+        <p class="contact-line">{{ partial "icon.html" "phone" }}<a href="tel:+420{{ replace $p.phone " " "" }}">{{ $p.phone }}</a></p>
+        <p class="contact-line">{{ partial "icon.html" "mail" }}<a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+      </div>
+    </div>
+    <section id="poptavka" class="card form-card" aria-labelledby="poptavka-h">
+      <h2 id="poptavka-h">Napište nám</h2>
+      <p>Máte zájem o naše služby? Pošlete nám nezávaznou poptávku.</p>
+      {{ partial "contact-form.html" . }}
+    </section>
+  </div>
+</div>
+{{ end }}

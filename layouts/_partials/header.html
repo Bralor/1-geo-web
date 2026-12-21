@@ -1,0 +1,36 @@
+{{- $current := . }}
+{{- if site.Params.demo }}
+<div class="demo-bar" role="note">Ukázka nového webu, rozpracovaná verze. Formulář v ukázce nic neodesílá.</div>
+{{- end }}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ site.Home.RelPermalink }}" aria-label="1. GEO, úvodní stránka">{{ partial "logo.html" . }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavni-menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav id="hlavni-menu" class="nav" aria-label="Hlavní menu">
+      <ul class="nav-list">
+        {{- range site.Menus.main }}
+        {{- if .HasChildren }}
+        <li class="nav-item has-sub{{ if $current.HasMenuCurrent "main" . }} is-active{{ end }}">
+          {{- if .URL }}
+          <a class="nav-link" href="{{ .URL }}">{{ .Name }}{{ partial "icon.html" "chevron" }}</a>
+          {{- else }}
+          <button class="nav-link" type="button">{{ .Name }}{{ partial "icon.html" "chevron" }}</button>
+          {{- end }}
+          <ul class="sub">
+            {{- range .Children }}
+            <li><a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ with .Params.icon }}{{ partial "icon.html" . }}{{ end }}<span>{{ .Name }}</span></a></li>
+            {{- end }}
+          </ul>
+        </li>
+        {{- else }}
+        <li class="nav-item{{ if $current.IsMenuCurrent "main" . }} is-active{{ end }}"><a class="nav-link" href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+      <a class="btn btn-cta" href="{{ "kontakty/#poptavka" | relURL }}">{{ partial "icon.html" "send" }}<span>Poptat služby</span></a>
+    </nav>
+  </div>
+</header>
