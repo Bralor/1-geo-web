@@ -110,7 +110,7 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(4px);
 @keyframes bob { 50% { transform: translateY(6px); } }
 
 /* Pevné pozadí s vrstevnicemi (inspirace demem 2021, vlastní kresba) */
-.paper { background: var(--bg) url("../img/vrstevnice.svg") center / cover fixed; padding-bottom: 4rem; }
+.paper { background: var(--bg) url("../img/contours.svg") center / cover fixed; padding-bottom: 4rem; }
 @supports (-webkit-touch-callout: none) { .paper { background-attachment: scroll; } }
 
 /* Sekce úvodní stránky */

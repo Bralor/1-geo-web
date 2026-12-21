@@ -18,7 +18,7 @@ hugo --gc --minify                      # ostrý build do public/ pro hosting
 | Menu, údaje o firmě, kontakty | `config/_default/hugo.toml` |
 | Šablony | `layouts/` (`home.html`, `page.html`, `contact.html`, `_partials/`) |
 | Styl | `assets/css/main.css` |
-| Pozadí s vrstevnicemi | `static/img/vrstevnice.svg` (vygeneruje ho `python3 scripts/contours.py`) |
+| Pozadí s vrstevnicemi | `static/img/contours.svg` (vygeneruje ho `python3 scripts/contours.py`) |
 | Úvodní obrázek | `params.heroImage` v `hugo.toml`. Prázdný znamená zástupnou kresbu. |
 | Novinky | `content/aktuality/`, zatím vypnuté (`draft: true`). Postup zapnutí je v tom souboru. |
 

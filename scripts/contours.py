@@ -1,7 +1,7 @@
-"""Vygeneruje static/img/vrstevnice.svg: světlé vrstevnice a síť jako pevné pozadí stránek.
+"""Generate static/img/contours.svg: light contour lines and a grid used as the fixed page background.
 
-Vlastní kresba místo obrázku z dema 2021 (licence neznámá). Deterministické (pevný seed).
-Spuštění: python3 scripts/contours.py
+Our own drawing instead of the 2021 demo image, whose license is unknown. Deterministic (fixed seed).
+Run: python3 scripts/contours.py
 """
 import math
 import random
@@ -43,6 +43,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserve
 <g fill="none" stroke="#0d3a8a" stroke-opacity=".11">{"".join(paths)}</g>
 </svg>
 '''
-out = Path(__file__).resolve().parent.parent / "static" / "img" / "vrstevnice.svg"
+out = Path(__file__).resolve().parent.parent / "static" / "img" / "contours.svg"
 out.write_text(svg, encoding="utf-8")
 print(out, len(svg), "B")
