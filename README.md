@@ -20,6 +20,7 @@ hugo --gc --minify                      # ostrý build do public/ pro hosting
 | Styl | `assets/css/main.css` |
 | Pozadí s vrstevnicemi | `static/img/contours.svg` (vygeneruje ho `python3 scripts/contours.py`) |
 | Úvodní obrázek | `assets/img/hero-total-station.jpg`, cesta v `params.heroImage` v `hugo.toml`. Hugo z něj dělá WebP v několika šířkách. Prázdná cesta znamená zástupnou kresbu. |
+| Logo a favicon | `assets/img/logo.png` (světlé pozadí), `logo-light.png` (patička), `static/img/favicon-32.png` a `apple-touch-icon.png`. Vyrábí je `scripts/logo_assets.py` v projektu migrace z originálu loga. |
 | Novinky | `content/aktuality/`, zatím vypnuté (`draft: true`). Postup zapnutí je v tom souboru. |
 
 ## Prostředí
@@ -40,4 +41,4 @@ Jednorázově v repu nastav **Settings → Pages → Source: GitHub Actions**.
 
 - `static/poptavka.php`: odeslání formuláře na hostingu. Ochrana proti spamu: pole `web` je past a `t` nese čas vykreslení.
 - `.htaccess`: přesměrování starých adres (301) podle mapy v podkladech projektu.
-- Logo, úvodní obrázek a fotky referencí, až dorazí.
+- Fotky referencí, až dorazí.

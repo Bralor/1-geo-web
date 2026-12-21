@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta name="theme-color" content="#0d3a8a">
-<link rel="icon" href="{{ "img/favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "img/favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

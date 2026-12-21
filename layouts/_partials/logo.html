@@ -1,2 +1,11 @@
-{{- /* Zástupné logo, dokud nedorazí originál (J8). Pak sem: <img src="{{ "img/logo.svg" | relURL }}" alt="1. GEO" width="…" height="…">. */ -}}
+{{- /*
+  Logo from assets/img/logo.png (header) or assets/img/logo-light.png (dark footer, call with dict "light" true).
+  Missing file falls back to the text mark.
+*/ -}}
+{{- $file := cond (and (reflect.IsMap .) .light) "img/logo-light.png" "img/logo.png" }}
+{{- with resources.Get $file }}
+{{- $img := .Process "resize x144 png" }}
+<img class="logo-img" src="{{ $img.RelPermalink }}" alt="" width="{{ div (mul $img.Width 48) $img.Height }}" height="48">
+{{- else }}
 <span class="logo-mark" aria-hidden="true"><span class="logo-one">1.</span><span class="logo-g">G</span><span class="logo-eo">EO</span></span>
+{{- end }}
